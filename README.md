@@ -4,8 +4,9 @@ Ett svenskt mobilspel om två tejpbitar och ett dåligt beslut.
 
 Spela: https://zagonxx.github.io/Varvstabben/
 
-## v0.1.7
+## v0.1.8
 
+- Ny appikon med den bekymrade båtbyggaren, gul hjälm och två tejppilar. PNG-ikoner för hemskärmen, manifestet och webbläsarfliken.
 - Lappen på startbilden lyder ”Det började med två tejpbitar…”. Hänvisningen till arbetsledningen är borttagen.
 - Startbilden täcker även iOS-områdena vid skärmkanterna. Bakgrunden målas på rotelementet och startvyn sträcks bakom statusfältet.
 - Startillustrationen är omarbetad till ett högt mobilformat som fyller skärmen utan suddiga band. STARTA-knappens tryckyta skalar tillsammans med bilden.
