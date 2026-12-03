@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8'),code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-async function setup(version='0.1.1',saved={},deployed='0.1.1'){
+async function setup(version='0.1.2',saved={},deployed='0.1.2'){
  const nodes={},store={...saved},timers=[];let replaced='';
  function node(id){return nodes[id]??={hidden:false,textContent:'',innerHTML:'',disabled:false,dataset:{},classList:{add(){},remove(){}}}}
  node('updateNotice').hidden=true;
@@ -10,7 +10,7 @@ async function setup(version='0.1.1',saved={},deployed='0.1.1'){
 (async()=>{
  let t=await setup();assert(t.node('updateNotice').hidden,'same release stays hidden');
  t.node('start').onclick();assert.equal(t.node('score').textContent,0);assert.equal(t.node('main').dataset.screen,'game');
- let previous=t.node('marks').innerHTML;
+ assert.equal((t.node('holes').innerHTML.match(/<circle/g)||[]).length,28,'eight holes on each long side, six on each short side');let previous=t.node('marks').innerHTML;
  for(let i=1;i<=100;i++){
   t.node('right').onclick();assert.equal(t.node('score').textContent,i);assert.notEqual(t.node('marks').innerHTML,previous);
   assert.equal((t.node('marks').innerHTML.match(/class="mark"/g)||[]).length,2);
@@ -22,8 +22,8 @@ async function setup(version='0.1.1',saved={},deployed='0.1.1'){
  t=await setup('0.0.8');assert(t.node('updateNotice').hidden,'old manifest stays hidden');
  t=await setup('0.2.0');assert.equal(t.node('updateNotice').hidden,false);t.node('updateLater').onclick();assert.equal(t.store.dismissedUpdate,'0.2.0');await vm.runInContext('checkVersion()',t.context);assert(t.node('updateNotice').hidden);
  t=await setup('0.2.0',{dismissedUpdate:'0.2.0'});assert(t.node('updateNotice').hidden,'dismissal survives relaunch');
- t=await setup('0.2.0',{},'0.1.1');await t.node('updateNow').onclick();assert.equal(t.replaced(),'');assert.equal(t.node('updateStatus').hidden,false,'wait for matching deployed HTML');
+ t=await setup('0.2.0',{},'0.1.2');await t.node('updateNow').onclick();assert.equal(t.replaced(),'');assert.equal(t.node('updateStatus').hidden,false,'wait for matching deployed HTML');
  t=await setup('0.2.0',{},'0.2.0');await t.node('updateNow').onclick();assert(t.replaced().includes('v=0.2.0'));
- assert.equal(JSON.parse(fs.readFileSync('version.json')).version,'0.1.1');
+ assert.equal(JSON.parse(fs.readFileSync('version.json')).version,'0.1.2');
  console.log('PASS: 100 rounds, mark movement, double tap protection, record, restart, version comparison, saved dismissal, incomplete deployment and update navigation.');
 })().catch(e=>{console.error(e);process.exit(1)});
