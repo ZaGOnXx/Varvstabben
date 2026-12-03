@@ -4,12 +4,13 @@ Ett svenskt mobilspel om två tejpbitar och ett dåligt beslut.
 
 Spela: https://zagonxx.github.io/Varvstabben/
 
-## v0.1.4
+## v0.1.5
 
 - Startbilden täcker även iOS-områdena vid skärmkanterna. Bakgrunden målas på rotelementet och startvyn sträcks bakom statusfältet.
 - Startillustrationen är omarbetad till ett högt mobilformat som fyller skärmen utan suddiga band. STARTA-knappens tryckyta skalar tillsammans med bilden.
 - Ny borstad aluminium, försänkt lucka, tejpskuggor och illustrerad slutskärm.
 - STARTA-skylten sjunker ned och mörknar vid tryck. Spelet öppnas efter en kort animation och dubbeltryck skyddas.
+- Baljan innehåller nu ett batteri på en bottenbricka och ett horisontellt metallrör. Propellerillustrationen är borttagen.
 - Större rektangulär lucka med 28 hål: åtta längs varje långsida och sex längs varje kortsida. Tejparna följer ramen och sprickan ligger mellan tejpen och hålet.
 - Mobilvyn ryms utan sidrullning. Kompakt layout på mindre skärmar och stöd för minskad rörelse.
 - Poäng, rekord, återkoppling och skydd mot dubbeltryck.
