@@ -1,1 +1,26 @@
 # Varvstabben
+
+Ett svenskt mobilspel om två tejpbitar och ett dåligt beslut.
+
+Spela: https://zagonxx.github.io/Varvstabben/
+
+## v0.1.1
+
+- Originalillustrationen från designarbetet används på startsidan med klickbar STARTA-skylt, separat versionsnummer och hela motivet synligt på olika skärmstorlekar.
+- Ny borstad aluminium, försänkt lucka, tejpskuggor och illustrerad slutskärm.
+- Ramens, hålens och tejparnas etablerade placeringar är bevarade. Sprickan ligger mellan tejpen och skruvhålet.
+- Mobilvyn ryms utan sidrullning. Kompakt layout på mindre skärmar och stöd för minskad rörelse.
+- Poäng, rekord, återkoppling och skydd mot dubbeltryck.
+- Uppdateringsrutan visas bara för en nyare version och kommer ihåg ”Senare”. Uppdateringsknappen kontrollerar att den nya HTML-versionen har publicerats innan omladdning.
+
+## Utveckling
+
+Statisk HTML med inbyggd SVG, CSS och JavaScript. Inga externa paket, typsnitt, bildanrop eller byggsteg.
+
+Kör logiktesterna från projektroten:
+
+```sh
+node tests/game.cjs
+```
+
+GitHub Pages publicerar `main`. Vid release ska `VERSION` i `index.html`, de synliga versionsnumren och `version.json` uppdateras tillsammans. Den gamla service workern avregistreras och cachar med prefixet `varvstabben-` rensas; appen skapar ingen ny offlinecache.
